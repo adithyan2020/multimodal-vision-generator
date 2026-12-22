@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+checkpoints/
+runs/
+data/
+*.pt
+*.pth
+*.h5
+*.tflite
+.pytest_cache/
+.DS_Store
