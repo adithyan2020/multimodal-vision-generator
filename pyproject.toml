@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "multimodal-vision-generator"
-version = "1.0.0"
-description = "Multimodal CNN + Attention cuDNN LSTM + VLM real-time scene description generator."
+version = "2.0.0"
+description = "Real-time multimodal scene description engine integrating SE-FPN CNNs, cuDNN attention LSTMs, and contrastive VLM embeddings."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

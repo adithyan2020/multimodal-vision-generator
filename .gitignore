@@ -2,10 +2,13 @@ __pycache__/
 *.py[cod]
 .venv/
 checkpoints/
+exports/
+artifacts/
 runs/
 data/
 *.pt
 *.pth
+*.onnx
 *.h5
 *.tflite
 .pytest_cache/

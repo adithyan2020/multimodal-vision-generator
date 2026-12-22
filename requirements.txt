@@ -2,6 +2,8 @@ torch>=2.2.0
 torchvision>=0.17.0
 numpy>=1.26.0
 Pillow>=10.2.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
 tensorflow>=2.16.0; platform_system != "Darwin"
 pyyaml>=6.0.1
-tqdm>=4.66.0

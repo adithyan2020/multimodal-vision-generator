@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  test-and-ablation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +18,13 @@ jobs:
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch
           pip install numpy
-      - name: Run test suite
+      - name: Compile check & Unit Tests
         env:
           PYTHONPATH: src
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m compileall -q src scripts tests
+          python -m unittest discover -s tests -v
+      - name: Run 3-Variant Ablation Benchmark
+        env:
+          PYTHONPATH: src
+        run: python scripts/run_ablation.py --train-samples 64 --test-samples 16 --epochs 6

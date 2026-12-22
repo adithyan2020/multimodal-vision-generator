@@ -1,21 +1,30 @@
 model:
   image_size: 224
+  grid_size: 7
   encoder_dim: 256
   embed_dim: 256
   attention_dim: 256
   decoder_dim: 512
   vlm_proj_dim: 256
-  dropout: 0.2
+  use_se_fpn: true
+  use_spatial_attention: true
+  use_vlm_aligner: true
   beam_width: 5
-  vlm_rerank_weight: 0.35
+  vlm_rerank_weight: 0.45
+  no_repeat_ngram_size: 2
 
 training:
   epochs: 25
   batch_size: 64
   learning_rate: 0.0004
+  warmup_epochs: 2
   weight_decay: 0.0001
   grad_clip_norm: 5.0
-  attention_reg_lambda: 1.0
-  contrastive_loss_weight: 0.25
+  label_smoothing: 0.05
+  attention_reg_lambda: 0.8
+  contrastive_loss_weight: 0.35
+  concept_loss_weight: 0.30
+  scheduled_sampling_max: 0.25
   use_amp: true
   cudnn_benchmark: true
+  use_channels_last: true

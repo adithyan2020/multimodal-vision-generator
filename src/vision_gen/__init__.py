@@ -1,2 +1,3 @@
-"""Multimodal Vision Generator package."""
-__version__ = "1.0.0"
+"""Multimodal Vision Generator: Real-Time Scene Description Engine."""
+
+__version__ = "2.0.0"
